@@ -1,6 +1,6 @@
 # Flying Modi — Vote Chori
 
-[**Play Flying Modi**](https://flying-modi-three.vercel.app)
+[**Play Flying Modi**](https://flying-modi-bspx.vercel.app)
 
 Flying Modi is a browser arcade game built with Next.js, React, TypeScript, and the Canvas API. Pick a player and an opponent, then jump through gaps to earn votes. The game runs entirely in the browser and requires no account, backend, or environment variables.
 
@@ -52,7 +52,7 @@ npm start
 
 ## Deployment
 
-The GitHub repository is connected to Vercel. A push or merge to `main` triggers a production build. After a successful deployment, the live site updates at [flying-modi-three.vercel.app](https://flying-modi-three.vercel.app). Other branches can be used for preview deployments.
+The GitHub repository is connected to Vercel. A push or merge to `main` triggers a production build. After a successful deployment, the live site updates at [flying-modi-bspx.vercel.app](https://flying-modi-bspx.vercel.app). Other branches can be used for preview deployments.
 
 Before merging a change, run `npm run build`. For gameplay or asset changes, also try a full run locally: preview an opponent, start a run, check the vote counter, and restart after game over.
 
