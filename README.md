@@ -73,7 +73,11 @@ npm run build
 npm start
 ```
 
-This serves the production build on `http://localhost:3000`. Publishing to a host is a separate step.
+This serves the production build on `http://localhost:3000`.
+
+## Live Deployments
+
+Vercel deploys changes pushed or merged into `main` to the live site after a successful build. Other branches can be used for preview deployments.
 
 ## Project Structure
 
