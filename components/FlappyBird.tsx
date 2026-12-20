@@ -106,13 +106,18 @@ export default function FlappyBird() {
 
   const start = useCallback(() => {
     clipRef.current?.pause();
-    playBackgroundTrack(Math.floor(Math.random() * BACKGROUND_TRACKS.length));
+    // With two tracks, the only way to avoid repeating the last one on retry
+    // is to start with the other track.
+    const track = screen === "gameover"
+      ? (trackIndexRef.current + 1) % BACKGROUND_TRACKS.length
+      : Math.floor(Math.random() * BACKGROUND_TRACKS.length);
+    playBackgroundTrack(track);
     playerY.current = 250;
     velocity.current = 0;
     setScore(0);
     setRound((previous) => previous + 1);
     setScreen("playing");
-  }, [playBackgroundTrack]);
+  }, [playBackgroundTrack, screen]);
 
   const flap = useCallback(() => {
     velocity.current = -6;

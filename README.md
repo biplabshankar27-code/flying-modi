@@ -11,7 +11,7 @@ Flying Modi is a browser arcade game built with Next.js, React, TypeScript, and 
 3. Select **Play**. Press **Space**, click, or tap the playfield to jump. Each obstacle pair you clear earns one vote.
 4. Hitting an obstacle or flying past the top or bottom of the playfield ends the run. Choose **Play Again** to keep your selections or **Change Characters** to return to the picker.
 
-Each run starts with a randomly selected background track, then alternates between the two tracks until game over, when a separate sound plays.
+Starting from character selection picks a random background track. The two tracks alternate until game over, when a separate sound plays. **Play Again** starts with the track that wasn’t playing when the last run ended.
 
 ## Run locally
 
