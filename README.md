@@ -1,105 +1,63 @@
 # Flying Modi — Vote Chori
 
-A browser-based Flappy Bird game built with Next.js. This project runs locally without a GitHub account, hosting account, or environment variables.
+[**Play Flying Modi**](https://flying-modi-three.vercel.app)
 
-Play online: [Flying Modi on Vercel](https://flying-modi-three.vercel.app).
+Flying Modi is a browser arcade game built with Next.js, React, TypeScript, and the Canvas API. Pick a player and an opponent, then jump through gaps to earn votes. The game runs entirely in the browser and requires no account, backend, or environment variables.
 
-## Features
+## How to play
 
-- 🎮 Classic Flappy Bird gameplay
-- 🖼️ Custom player sprite (player.png)
-- 🚧 Multiple obstacle variations (obs_1.png through obs_4.png)
-- 🎵 Background music during gameplay
-- 🎯 Start screen with Modi poster
-- 📱 Responsive design
+1. Choose **Modi Modi** or **Maulana Modi** as your player.
+2. Choose **Rahul**, **Mamta**, **Kejriwal**, or **Akhilesh** as your opponent. Selecting an opponent plays that character’s audio preview.
+3. Select **Play**. Press **Space**, click, or tap the playfield to jump. Each obstacle pair you clear earns one vote.
+4. Hitting an obstacle or flying past the top or bottom of the playfield ends the run. Choose **Play Again** to keep your selections or **Change Characters** to return to the picker.
 
-## Prerequisites
+Each run randomly selects one of two background tracks and loops it until game over, when a separate sound plays.
 
-- Node.js 18+ installed
-- npm or yarn package manager
+## Run locally
 
-## Installation
-
-1. Install dependencies:
-```bash
-npm install
-```
-
-## Running the Development Server
+Use a supported Node.js LTS release with npm (Node.js 22 or newer recommended).
 
 ```bash
+git clone https://github.com/biplabshankar27-code/flying-modi.git
+cd flying-modi
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to see the game.
+Open [http://localhost:3000](http://localhost:3000).
 
-## How to Play
-
-1. Choose one of two players and one of four opponents in the character selection panel.
-2. Click **Play** or press Space outside the character buttons to start.
-3. Use SPACE or click to make the player jump/flap
-4. Navigate through obstacles without hitting them
-5. Each obstacle you pass gives you a point
-6. When you hit an obstacle or the ground/ceiling, the game ends
-7. Click **Play Again** to replay with the same characters, or **Change Characters** to return to the picker.
-
-Selecting an opponent previews its track once. Each run randomly picks one of the two background tracks and loops it until a separate sound plays on game over.
-
-## Assets
-
-**`public/images/`**
-- `player.png`, `player-1.png` - The two selectable player sprites
-- `obs_1.png`, `obs_2.png`, `obs_3.png`, `obs_4.png` - Obstacle variations
-- `gameplay-background.png` - Page backdrop behind the game
-- `background.png` - Background inside the playfield
-
-**`public/audio/`**
-- `background_music.mp3`, `background_music_2.mp3` - Randomized gameplay music
-- `gameover.mp3` - Game-over sound
-- `obs_1.mp3` through `obs_4.mp3` - The corresponding opponent selection tracks
-
-## Where to Customize
-
-- `components/FlappyBird.tsx`: Gameplay settings, controls, canvas screens, and audio playback.
-- `PLAYERS`, `OPPONENTS`, and `BACKGROUND_TRACKS` in `components/FlappyBird.tsx` configure the available characters and music. Opponent images and tracks are paired by number.
-- `public/images/` and `public/audio/`: Keep the filenames when replacing assets, or update the paths in the game component or global styles.
-- `app/layout.tsx`: Browser title and page description.
-- `app/page.tsx` and `app/globals.css`: Page layout and global styles.
-
-## Production Preview
+To verify and serve the production build locally:
 
 ```bash
 npm run build
 npm start
 ```
 
-This serves the production build on `http://localhost:3000`.
+## Project layout
 
-## Live Deployments
+| Path | Purpose |
+| --- | --- |
+| [`app/layout.tsx`](app/layout.tsx) | Root layout and browser metadata |
+| [`app/page.tsx`](app/page.tsx) | Game page |
+| [`app/globals.css`](app/globals.css) | Character picker, playfield, game-over card, and responsive styles |
+| [`components/FlappyBird.tsx`](components/FlappyBird.tsx) | Character configuration, game loop, input, scoring, and audio |
+| [`public/images/`](public/images/) | Player and opponent sprites, playfield background, and page backdrop |
+| [`public/audio/`](public/audio/) | Opponent previews, background tracks, and game-over audio |
 
-Vercel deploys changes pushed or merged into `main` to the live site after a successful build. Other branches can be used for preview deployments.
+### Customize characters and assets
 
-## Project Structure
+- **Characters:** Edit `PLAYERS` and `OPPONENTS` in `components/FlappyBird.tsx`. Opponent sprites and preview tracks are paired by number (`obs_1.png` with `obs_1.mp3`, and so on).
+- **Backgrounds:** `public/images/background.png` is drawn inside the game. `public/images/gameplay-background.png` is the page backdrop behind it.
+- **Music:** `BACKGROUND_TRACKS` in `components/FlappyBird.tsx` controls the tracks available during gameplay. `public/audio/gameover.mp3` plays at the end of a run.
 
-```
-Flying Modi/
-├── app/
-│   ├── layout.tsx      # Root layout
-│   ├── page.tsx        # Main page
-│   └── globals.css    # Global styles
-├── components/
-│   └── FlappyBird.tsx  # Main game component
-├── public/
-│   ├── images/         # Player sprites, opponents, and backdrops
-│   └── audio/          # Background music, opponent previews, and game-over sound
-├── package.json
-├── next.config.js
-└── tsconfig.json
-```
+## Deployment
 
-## Technologies Used
+The GitHub repository is connected to Vercel. A push or merge to `main` triggers a production build. After a successful deployment, the live site updates at [flying-modi-three.vercel.app](https://flying-modi-three.vercel.app). Other branches can be used for preview deployments.
 
-- Next.js 14
-- React 18
-- TypeScript
-- HTML5 Canvas API
+Before merging a change, run `npm run build`. For gameplay or asset changes, also try a full run locally: preview an opponent, start a run, check the vote counter, and restart after game over.
+
+## License
+
+No license has been specified for this repository or its bundled media.
+
+Made by Biplab.
