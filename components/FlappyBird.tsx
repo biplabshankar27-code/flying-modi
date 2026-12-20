@@ -66,6 +66,7 @@ export default function FlappyBird() {
   const spritesRef = useRef(new Map<string, HTMLImageElement>());
   const backgroundRef = useRef<HTMLImageElement | null>(null);
   const musicRef = useRef<HTMLAudioElement>(null);
+  const trackIndexRef = useRef(0);
   const clipRef = useRef<HTMLAudioElement>(null);
   const [screen, setScreen] = useState<Screen>("selection");
   const [player, setPlayer] = useState(0);
@@ -94,21 +95,24 @@ export default function FlappyBird() {
     void audio.play().catch(() => {});
   }, []);
 
+  const playBackgroundTrack = useCallback((index: number) => {
+    const music = musicRef.current;
+    if (!music) return;
+    trackIndexRef.current = index;
+    music.src = BACKGROUND_TRACKS[index];
+    music.volume = 0.5;
+    void music.play().catch(() => {});
+  }, []);
+
   const start = useCallback(() => {
     clipRef.current?.pause();
-    const music = musicRef.current;
-    if (music) {
-      const track = Math.floor(Math.random() * BACKGROUND_TRACKS.length);
-      music.src = BACKGROUND_TRACKS[track];
-      music.volume = 0.5;
-      void music.play().catch(() => {});
-    }
+    playBackgroundTrack(Math.floor(Math.random() * BACKGROUND_TRACKS.length));
     playerY.current = 250;
     velocity.current = 0;
     setScore(0);
     setRound((previous) => previous + 1);
     setScreen("playing");
-  }, []);
+  }, [playBackgroundTrack]);
 
   const flap = useCallback(() => {
     velocity.current = -6;
@@ -218,7 +222,14 @@ export default function FlappyBird() {
         <p>Vote Chori</p>
         <p className="game-credit">made by biplab</p>
       </header>
-      <audio ref={musicRef} loop />
+      <audio
+        ref={musicRef}
+        onEnded={(event) => {
+          if (screen === "playing" && event.currentTarget.ended) {
+            playBackgroundTrack((trackIndexRef.current + 1) % BACKGROUND_TRACKS.length);
+          }
+        }}
+      />
       <audio ref={clipRef} />
 
       {screen === "selection" ? (
